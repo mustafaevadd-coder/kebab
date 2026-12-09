@@ -4,6 +4,9 @@
   <h1><%= title %></h1>
   <p class="lead"><%= recipe.summary %></p>
   <p class="recipe-time"><%= recipe.time %></p>
+  <% if (recipe.slug === 'lamb' || recipe.slug === 'chicken') { %>
+    <img class="detail-image" src="/images/<%= recipe.slug === 'lamb' ? 'lamb-skewers.webp' : 'grill-skewers.webp' %>" alt="<%= recipe.name %>" width="1440" height="960">
+  <% } %>
   <div class="recipe-grid recipe-method">
     <section><h2>Ингредиенты</h2><ul>
       <% recipe.ingredients.forEach(ingredient => { %><li><%= ingredient %></li><% }); %>

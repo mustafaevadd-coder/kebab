@@ -4,8 +4,20 @@
     <p class="eyebrow">01 / ГАСТРОНОМИЧЕСКИЙ СПРАВОЧНИК</p>
     <h1>Шашлык.<br>На углях.</h1>
     <p class="hero-intro">Халяльные рецепты, простые маринады и советы для тех, кто любит готовить на огне.</p>
+    <a class="btn btn-kebab" href="/recipes">Смотреть рецепты <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<section class="container page-content feature-grid" aria-labelledby="before-grilling">
+  <figure><img src="/images/grill-skewers.webp" alt="Шампуры с курицей и овощами на керамической тарелке" width="1440" height="960" loading="lazy"></figure>
+  <div>
+    <p class="eyebrow">02 / ПЕРЕД ЖАРКОЙ</p>
+    <h2 id="before-grilling">С чего начать</h2>
+    <ol class="grill-notes">
+      <li><strong>Выберите мясо.</strong> Проверьте халяльную маркировку и возьмите кусок, который удобно нарезать одинаково.</li>
+      <li><strong>Подберите маринад.</strong> Лук и зира подходят к баранине, лимон и натуральный йогурт к куриному бедру.</li>
+      <li><strong>Дождитесь углей.</strong> Готовьте на жаре, а не в открытом пламени. Проверяйте готовность термометром.</li>
+    </ol>
     <p class="session-count">Посещений в этой сессии: <strong><%= counter %></strong></p>
     <% if (user) { %><p>Салам, <strong><%= user.username %></strong>!</p><% } %>
-    <a class="btn btn-kebab" href="/recipes">Смотреть рецепты <span aria-hidden="true">↗</span></a>
   </div>
 </section>

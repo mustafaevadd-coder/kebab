@@ -25,7 +25,7 @@ var server = http.createServer(app);
  * Listen on provided port, on all network interfaces.
  */
 
-app.connectDatabase().then(() => server.listen(port)).catch((error) => {
+app.connectDatabase().then(() => server.listen(port, process.env.HOST || "127.0.0.1")).catch((error) => {
   console.error('Ошибка подключения к MongoDB:', error.message);
   process.exitCode = 1;
 });

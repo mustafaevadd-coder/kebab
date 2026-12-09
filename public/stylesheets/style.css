@@ -29,3 +29,21 @@ footer { background: var(--night); color: #f1d9c7; }
 .auth-form { max-width: 32rem; background: #fff9ef; border: 1px solid var(--line); padding: clamp(1rem, 4vw, 2rem); }
 .auth-form label { font-weight: 650; margin-block: .8rem .35rem; }
 .auth-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+.hero {
+  background: linear-gradient(90deg, rgba(33, 19, 18, .94) 0%, rgba(37, 20, 18, .79) 33%, rgba(37, 20, 18, .2) 80%),
+    #361e20 url('/images/lamb-skewers.webp') center 47% / cover no-repeat;
+}
+.hero-copy { padding-inline: clamp(1rem, 3vw, 2rem); }
+.feature-grid { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(1.5rem, 6vw, 5rem); }
+.feature-grid figure { margin: 0; }
+.feature-grid img, .detail-image { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.feature-grid h2 { font-size: clamp(2rem, 5vw, 3.6rem); }
+.grill-notes { padding-inline-start: 1.3rem; }
+.grill-notes li { margin-block: .65rem; }
+.session-count { color: var(--muted); font-size: .9rem; }
+.detail-image { max-height: 25rem; object-fit: cover; object-position: center; margin-block: 1.4rem; }
+.navbar-nav button.nav-link { border: 0; background: none; }
+@media (max-width: 767px) {
+  .hero { background-position: 55% center; }
+  .feature-grid { grid-template-columns: 1fr; }
+}
