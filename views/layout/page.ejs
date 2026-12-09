@@ -15,7 +15,11 @@
         <ul class="navbar-nav ms-auto">
           <li><a class="nav-link" href="/">Главная</a></li>
           <li><a class="nav-link" href="/recipes">Рецепты</a></li>
+          <% if (typeof user !== "undefined" && user) { %>
+          <li class="nav-link"><%= user.username %></li>
+          <% } else { %>
           <li><a class="nav-link" href="/logreg">Войти</a></li>
+          <% } %>
           <li class="nav-item dropdown">
             <button class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" type="button">По видам</button>
             <ul class="dropdown-menu">
