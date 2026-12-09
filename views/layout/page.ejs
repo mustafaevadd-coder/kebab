@@ -15,9 +15,14 @@
         <ul class="navbar-nav ms-auto">
           <li><a class="nav-link" href="/">Главная</a></li>
           <li><a class="nav-link" href="/recipes">Рецепты</a></li>
-          <li><a class="nav-link" href="/recipes/lamb">Баранина</a></li>
-          <li><a class="nav-link" href="/recipes/beef">Говядина</a></li>
-          <li><a class="nav-link" href="/recipes/chicken">Курица</a></li>
+          <li class="nav-item dropdown">
+            <button class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" type="button">По видам</button>
+            <ul class="dropdown-menu">
+              <% for (const item of (typeof nav === 'undefined' ? [] : nav)) { %>
+                <li><a class="dropdown-item" href="/recipes/<%= item.slug %>"><%= item.category %></a></li>
+              <% } %>
+            </ul>
+          </li>
         </ul>
       </div>
     </div>

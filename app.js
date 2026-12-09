@@ -28,6 +28,7 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(require('./middlewares/create-menu'));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/recipes', require('./routes/recipes'));
