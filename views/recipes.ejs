@@ -1,0 +1,16 @@
+<% layout('layout/page') -%>
+<section class="container page-content">
+  <p class="eyebrow">02 / КАТАЛОГ</p>
+  <h1>Рецепты на углях</h1>
+  <% if (!recipes.length) { %><p>Каталог пока пуст.</p><% } %>
+  <div class="recipe-grid">
+    <% recipes.forEach((recipe, index) => { %>
+    <article class="recipe-card">
+      <p class="eyebrow"><%= String(index + 1).padStart(2, '0') %> / <%= recipe.category %></p>
+      <h2><a href="/recipes/<%= recipe.slug %>"><%= recipe.name %></a></h2>
+      <p><%= recipe.summary %></p>
+      <small><%= recipe.time %></small>
+    </article>
+    <% }); %>
+  </div>
+</section>

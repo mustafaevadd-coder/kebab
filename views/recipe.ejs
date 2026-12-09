@@ -1,4 +1,18 @@
 <% layout('layout/page') -%>
-<article class="container page-content">
-<h1><%= title %></h1><p><%= summary %></p><a href="/">На главную</a>
+<article class="container page-content recipe-detail">
+  <% if (typeof recipe !== 'undefined') { %><p class="eyebrow">КАТАЛОГ / <%= recipe.category %></p><% } %>
+  <h1><%= title %></h1>
+  <p class="lead"><%= summary %></p>
+  <% if (typeof recipe !== 'undefined') { %>
+    <p class="recipe-time"><%= recipe.time %></p>
+    <div class="recipe-grid recipe-method">
+      <section><h2>Ингредиенты</h2><ul>
+        <% recipe.ingredients.forEach(ingredient => { %><li><%= ingredient %></li><% }); %>
+      </ul></section>
+      <section><h2>Как приготовить</h2><ol>
+        <% recipe.steps.forEach(step => { %><li><%= step %></li><% }); %>
+      </ol></section>
+    </div>
+    <a href="/recipes">Все рецепты</a>
+  <% } else { %><a href="/">На главную</a><% } %>
 </article>
