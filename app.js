@@ -24,6 +24,7 @@ app.use('/vendor/bootstrap', express.static(path.dirname(require.resolve('bootst
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/recipes', require('./routes/recipes'));
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
