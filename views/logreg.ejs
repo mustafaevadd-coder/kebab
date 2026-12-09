@@ -3,6 +3,7 @@
   <p class="eyebrow">03 / ЛИЧНЫЙ РАЗДЕЛ</p>
   <h1>Вход и регистрация</h1>
   <p>Войдите, чтобы открыть полные рецепты KEBAB.</p>
+  <% if (typeof message !== "undefined") { %><p class="alert alert-danger" role="alert"><%= message %></p><% } %>
   <form class="auth-form" action="/logreg" method="post">
     <input type="hidden" name="formToken" value="<%= formToken %>">
     <label for="username">Имя пользователя</label>

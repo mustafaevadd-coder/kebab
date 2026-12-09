@@ -12,6 +12,11 @@ router.get('/logreg', (req, res) => {
   res.render('logreg', { title: 'Вход и регистрация', formToken: req.session.formToken });
 });
 
+function showError(req, res, status, message) {
+  return res.status(status).render("logreg", { title: "Вход и регистрация",
+    formToken: req.session.formToken, message });
+}
+
 function openSession(req, res, next, user) {
   // Старый идентификатор гостя не превращается в авторизованную сессию.
   req.session.regenerate((error) => {
@@ -29,7 +34,7 @@ router.post('/logreg', async (req, res, next) => {
   const action = req.body.action;
   if (!/^[\p{L}\p{N}_.-]{3,32}$/u.test(username) || password.length < 8 || password.length > 128 ||
       !['login', 'register'].includes(action)) {
-    return res.status(400).type('text').send('Проверьте имя пользователя и пароль.');
+    return showError(req, res, 400, 'Проверьте имя пользователя и пароль.');
   }
   try {
     if (action === 'register') {
@@ -38,10 +43,10 @@ router.post('/logreg', async (req, res, next) => {
       return openSession(req, res, next, user);
     }
     const user = await User.findOne({ username }).select('+salt +passwordHash');
-    if (!user || !user.checkPassword(password)) return res.status(401).type('text').send('Неверные данные для входа.');
+    if (!user || !user.checkPassword(password)) return showError(req, res, 401, 'Неверные данные для входа.');
     return openSession(req, res, next, user);
   } catch (error) {
-    if (error.code === 11000) return res.status(409).type('text').send('Это имя уже занято.');
+    if (error.code === 11000) return showError(req, res, 409, 'Это имя уже занято.');
     next(error);
   }
 });
