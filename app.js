@@ -22,6 +22,11 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/vendor/bootstrap', express.static(path.dirname(require.resolve('bootstrap/package.json')) + '/dist'));
 app.use(require('./middlewares/session'));
+app.use((req, res, next) => {
+  if (req.method === 'GET') req.session.counter = (req.session.counter || 0) + 1;
+  res.locals.counter = req.session.counter || 0;
+  next();
+});
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
