@@ -1,9 +1,28 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title><%= title %><%= title === 'KEBAB' ? '' : ' | KEBAB' %></title>
-<link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
-<link rel="stylesheet" href="/stylesheets/style.css"></head>
-<body><header><a href="/">KEBAB</a></header><main><%- body %></main>
-<footer>KEBAB · Учебный проект</footer><script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script></body>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %><%= title === 'KEBAB' ? '' : ' | KEBAB' %></title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark topbar" aria-label="Главное меню">
+    <div class="container">
+      <a class="navbar-brand" href="/">KEBAB<span> / НА УГЛЯХ</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navigation">
+        <ul class="navbar-nav ms-auto">
+          <li><a class="nav-link" href="/">Главная</a></li>
+          <li><a class="nav-link" href="/lamb">Баранина</a></li>
+          <li><a class="nav-link" href="/beef">Говядина</a></li>
+          <li><a class="nav-link" href="/chicken">Курица</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main><%- body %></main>
+  <footer><div class="container footer-content"><strong>KEBAB</strong><span>Учебный проект · Мустафаева Динара</span></div></footer>
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+</body>
 </html>

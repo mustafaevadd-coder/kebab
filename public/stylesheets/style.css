@@ -1,8 +1,22 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+:root {
+  --ink: #2c231e; --paper: #f8f1e6; --accent: #842c36; --muted: #645349;
+  --line: #d7c3ad; --night: #241b19;
 }
-
-a {
-  color: #00B7FF;
-}
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: system-ui, sans-serif; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid #bf6546; outline-offset: 4px; }
+.topbar { background: var(--night); min-height: 68px; }
+.navbar-brand { font-weight: 800; letter-spacing: .12em; }
+.navbar-brand span { font-size: .6rem; letter-spacing: .12em; color: #efc7ab; }
+.nav-link { color: #f5e5d7; padding-inline: .75rem !important; }
+.hero { background: linear-gradient(115deg, #361e20, #6e3934); color: #fff4e8; padding: clamp(4rem, 11vw, 9rem) 0; }
+.eyebrow { font-size: .74rem; font-weight: 760; letter-spacing: .17em; margin-bottom: 1.25rem; }
+h1, h2, h3 { font-family: Georgia, serif; }
+.hero h1 { font-size: clamp(3.5rem, 12vw, 8.5rem); line-height: .90; letter-spacing: -.055em; margin: 0 0 1.6rem; }
+.hero-intro { font-size: clamp(1rem, 2vw, 1.15rem); max-width: 30rem; color: #f4ded1; }
+.btn-kebab { background: #9a3e47; color: white; border: 1px solid transparent; padding: .8rem 1.1rem; border-radius: 0; font-weight: 650; }
+.btn-kebab:hover { background: #71303a; color: white; }
+.footer-content { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space-between; padding-block: 1.6rem; }
+footer { background: var(--night); color: #f1d9c7; }
+.page-content { padding-block: clamp(2rem, 6vw, 5rem); min-height: 50vh; }
+.page-content h1 { font-size: clamp(2rem, 7vw, 4.5rem); }
