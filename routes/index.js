@@ -1,5 +1,6 @@
 const router = require('express').Router();
 const { randomBytes } = require('node:crypto');
+const User = require('../models/user');
 
 router.get('/', (req, res) => {
   req.session.greeting = 'Salam';
@@ -11,12 +12,38 @@ router.get('/logreg', (req, res) => {
   res.render('logreg', { title: 'Вход и регистрация', formToken: req.session.formToken });
 });
 
-router.post('/logreg', (req, res) => {
+function openSession(req, res, next, user) {
+  // Старый идентификатор гостя не превращается в авторизованную сессию.
+  req.session.regenerate((error) => {
+    if (error) return next(error);
+    req.session.userId = String(user._id);
+    req.session.formToken = randomBytes(24).toString('hex');
+    req.session.save((saveError) => saveError ? next(saveError) : res.redirect('/'));
+  });
+}
+
+router.post('/logreg', async (req, res, next) => {
   if (!req.session.formToken || req.body.formToken !== req.session.formToken) return res.sendStatus(403);
-  const username = typeof req.body.username === 'string' ? req.body.username.trim() : '';
+  const username = typeof req.body.username === 'string' ? req.body.username.trim().toLowerCase() : '';
   const password = typeof req.body.password === 'string' ? req.body.password : '';
-  if (!username || !password) return res.sendStatus(400);
-  res.type('text').send('Форма получена для: ' + username);
+  const action = req.body.action;
+  if (!/^[\p{L}\p{N}_.-]{3,32}$/u.test(username) || password.length < 8 || password.length > 128 ||
+      !['login', 'register'].includes(action)) {
+    return res.status(400).type('text').send('Проверьте имя пользователя и пароль.');
+  }
+  try {
+    if (action === 'register') {
+      const user = new User({ username, password });
+      await user.save();
+      return openSession(req, res, next, user);
+    }
+    const user = await User.findOne({ username }).select('+salt +passwordHash');
+    if (!user || !user.checkPassword(password)) return res.status(401).type('text').send('Неверные данные для входа.');
+    return openSession(req, res, next, user);
+  } catch (error) {
+    if (error.code === 11000) return res.status(409).type('text').send('Это имя уже занято.');
+    next(error);
+  }
 });
 
 module.exports = router;

@@ -16,6 +16,6 @@ module.exports = session({
     collectionName: 'sessions'
   }),
   cookie: {
-    httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: 60 * 1000
+    httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: 12 * 60 * 60 * 1000
   }
 });
