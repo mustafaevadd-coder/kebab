@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -42,4 +43,8 @@ app.use(function(err, req, res, next) {
   res.render('error');
 });
 
+app.connectDatabase = function () {
+  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/kebab';
+  return mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
+};
 module.exports = app;
