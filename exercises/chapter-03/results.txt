@@ -1,0 +1,427 @@
+3.1: список баз
+[
+  {
+    name: 'admin'
+  },
+  {
+    name: 'config'
+  },
+  {
+    name: 'local'
+  }
+]
+3.1: имя отдельной учебной базы
+kebab_exercises_6b19653e3f1355248b8de666
+3.1: вставка
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b19653e3f1355248b8de667')
+}
+3.1: список коллекций
+[
+  'first_steps'
+]
+3.1: число записей
+1
+3.2: число учебных документов
+12
+3.2: упражнение 1
+[
+  {
+    name: 'Unicrom'
+  },
+  {
+    name: 'Dunx'
+  }
+]
+3.2: упражнение 2
+[
+  {
+    name: 'Ayna'
+  }
+]
+3.2: упражнение 3
+[
+  {
+    name: 'Nimue'
+  }
+]
+3.2: упражнение 4
+[
+  {
+    name: 'Aurora'
+  }
+]
+3.2: упражнение 5
+11
+3.2: упражнение 6
+[
+  {
+    name: 'Unicrom'
+  },
+  {
+    name: 'Pilot'
+  },
+  {
+    name: 'Dunx'
+  }
+]
+3.2: упражнение 7
+8
+3.2: упражнение 8
+[
+  {
+    name: 'Unicrom'
+  },
+  {
+    name: 'Ayna'
+  },
+  {
+    name: 'Kenny'
+  },
+  {
+    name: 'Dunx'
+  }
+]
+3.2: упражнение 9
+[
+  {
+    name: 'Aurora'
+  },
+  {
+    name: 'Ayna'
+  },
+  {
+    name: 'Kenny'
+  },
+  {
+    name: 'Nimue'
+  },
+  {
+    name: 'Dunx'
+  }
+]
+3.2: упражнение 10
+[
+  {
+    name: 'Horny'
+  },
+  {
+    name: 'Unicrom'
+  },
+  {
+    name: 'Roodles'
+  },
+  {
+    name: 'Solnara'
+  },
+  {
+    name: 'Raleigh'
+  },
+  {
+    name: 'Leia'
+  },
+  {
+    name: 'Pilot'
+  },
+  {
+    name: 'Dunx'
+  }
+]
+3.2 №11
+{
+  changed: 1,
+  document: {
+    name: 'Roodles',
+    birthday: ISODate('1979-08-18T11:14:00.000Z'),
+    loves: [
+      'apple'
+    ],
+    weight: 565,
+    color: 'black',
+    vampires: 99
+  }
+}
+3.2 №12
+{
+  changed: 1,
+  document: {
+    name: 'Pilot',
+    birthday: ISODate('1997-02-28T21:03:00.000Z'),
+    loves: [
+      'apple',
+      'watermelon'
+    ],
+    weight: 650,
+    color: 'black',
+    vampires: 56
+  }
+}
+3.2 №13
+{
+  changed: 1,
+  document: {
+    name: 'Aurora',
+    birthday: ISODate('1991-01-24T05:00:00.000Z'),
+    loves: [
+      'carrot',
+      'grape',
+      'sugar'
+    ],
+    weight: 450,
+    color: 'white',
+    vampires: 43
+  }
+}
+3.2 №14
+{
+  changed: 1,
+  document: {
+    name: 'Aurora',
+    birthday: ISODate('1991-01-24T05:00:00.000Z'),
+    loves: [
+      'carrot',
+      'grape',
+      'sugar'
+    ],
+    weight: 450,
+    color: 'white',
+    vampires: 43,
+    vaccinated: true
+  }
+}
+3.2 №15
+[
+  {
+    name: 'Aurora'
+  }
+]
+3.2 №16
+{
+  changed: 1,
+  document: {
+    name: 'Dunx',
+    birthday: ISODate('1976-07-18T10:48:00.000Z'),
+    loves: [
+      'watermelon'
+    ],
+    weight: 704,
+    color: 'black',
+    vampires: 165
+  }
+}
+3.2 №17
+{
+  changed: 1,
+  document: {
+    name: 'Aurora',
+    birthday: ISODate('1991-01-24T05:00:00.000Z'),
+    loves: [
+      'carrot',
+      'grape',
+      'sugar'
+    ],
+    weight: 900,
+    color: 'white',
+    vampires: 43,
+    vaccinated: true
+  }
+}
+3.4 №1
+{
+  changed: 1,
+  document: {
+    name: 'Roodles',
+    birthday: ISODate('1979-08-18T11:14:00.000Z'),
+    loves: [
+      'apple'
+    ],
+    weight: 555,
+    color: 'black',
+    vampires: 99
+  }
+}
+3.4 №2
+{
+  changed: 1,
+  document: {
+    name: 'Kenny',
+    birthday: ISODate('1997-07-01T02:42:00.000Z'),
+    loves: [
+      'grape',
+      'lemon'
+    ],
+    weight: 603,
+    color: 'black',
+    vampires: 39
+  }
+}
+3.4 №3
+[
+  {
+    name: 'Horny'
+  },
+  {
+    name: 'Unicrom'
+  },
+  {
+    name: 'Roodles'
+  },
+  {
+    name: 'Kenny'
+  },
+  {
+    name: 'Pilot'
+  },
+  {
+    name: 'Dunx'
+  }
+]
+3.4 №4
+[
+  {
+    name: 'Unicrom',
+    vampires: 182
+  },
+  {
+    name: 'Dunx',
+    vampires: 165
+  },
+  {
+    name: 'Roodles',
+    vampires: 99
+  },
+  {
+    name: 'Solnara',
+    vampires: 80
+  },
+  {
+    name: 'Horny',
+    vampires: 63
+  },
+  {
+    name: 'Pilot',
+    vampires: 56
+  },
+  {
+    name: 'Aurora',
+    vampires: 43
+  },
+  {
+    name: 'Ayna',
+    vampires: 40
+  },
+  {
+    name: 'Kenny',
+    vampires: 39
+  },
+  {
+    name: 'Leia',
+    vampires: 33
+  },
+  {
+    name: 'Raleigh',
+    vampires: 2
+  },
+  {
+    name: 'Nimue'
+  }
+]
+3.4 №5
+{
+  name: 'Pilot',
+  birthday: ISODate('1997-02-28T21:03:00.000Z'),
+  loves: [
+    'apple',
+    'watermelon'
+  ],
+  weight: 650,
+  color: 'black',
+  vampires: 56
+}
+3.4 №6
+{
+  changed: 1,
+  document: {
+    name: 'Pilot',
+    birthday: ISODate('1997-02-28T21:03:00.000Z'),
+    loves: [
+      'watermelon'
+    ],
+    weight: 650,
+    color: 'black',
+    vampires: 56
+  }
+}
+3.4 №7
+[]
+3.4 №8
+{
+  changed: 1,
+  document: {
+    name: 'Pilot',
+    birthday: ISODate('1997-02-28T21:03:00.000Z'),
+    loves: [
+      'watermelon'
+    ],
+    weight: 650,
+    color: 'black',
+    vampires: 58
+  }
+}
+3.4 №9
+{
+  changed: 1,
+  document: {
+    name: 'Roodles',
+    birthday: ISODate('1979-08-18T11:14:00.000Z'),
+    loves: [
+      'apple'
+    ],
+    weight: 545,
+    color: 'black',
+    vampires: 99
+  }
+}
+3.4 №10
+[
+  {
+    name: 'Aurora'
+  },
+  {
+    name: 'Solnara'
+  },
+  {
+    name: 'Ayna'
+  },
+  {
+    name: 'Leia'
+  },
+  {
+    name: 'Nimue'
+  }
+]
+3.4 №11
+[
+  {
+    name: 'Horny'
+  },
+  {
+    name: 'Unicrom'
+  },
+  {
+    name: 'Roodles'
+  },
+  {
+    name: 'Solnara'
+  },
+  {
+    name: 'Raleigh'
+  },
+  {
+    name: 'Leia'
+  },
+  {
+    name: 'Dunx'
+  }
+]
