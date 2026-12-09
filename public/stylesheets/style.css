@@ -26,3 +26,6 @@ footer { background: var(--night); color: #f1d9c7; }
 .recipe-card h2 a { text-decoration-thickness: 1px; text-underline-offset: .23em; }
 .recipe-card small, .recipe-time { color: var(--muted); font-weight: 650; }
 .recipe-method li { margin-block: .6rem; }
+.auth-form { max-width: 32rem; background: #fff9ef; border: 1px solid var(--line); padding: clamp(1rem, 4vw, 2rem); }
+.auth-form label { font-weight: 650; margin-block: .8rem .35rem; }
+.auth-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }

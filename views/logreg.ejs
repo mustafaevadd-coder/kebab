@@ -1,0 +1,16 @@
+<% layout('layout/page') -%>
+<section class="container page-content">
+  <p class="eyebrow">03 / ЛИЧНЫЙ РАЗДЕЛ</p>
+  <h1>Вход и регистрация</h1>
+  <p>Войдите, чтобы открыть полные рецепты KEBAB.</p>
+  <form class="auth-form" action="/logreg" method="post">
+    <label for="username">Имя пользователя</label>
+    <input class="form-control" id="username" name="username" autocomplete="username" minlength="3" maxlength="32" required>
+    <label for="password">Пароль</label>
+    <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+    <div class="auth-actions">
+      <button class="btn btn-kebab" type="submit" name="action" value="login">Войти</button>
+      <button class="btn btn-outline-secondary" type="submit" name="action" value="register">Создать аккаунт</button>
+    </div>
+  </form>
+</section>
