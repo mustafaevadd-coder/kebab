@@ -11,6 +11,10 @@ async function run() {
   const entry = await Example.findOneAndUpdate({ name: 'Зира' }, { name: 'Зира' },
     { upsert: true, new: true });
   console.log('Mongoose:', entry.name);
+  const Recipe = require("./models/recipe");
+  const recipe = await Recipe.findOne({ slug: "lamb" });
+  if (!recipe || recipe.validateSync()) throw new Error("Не найдена подходящая карточка");
+  console.log("Recipe:", recipe.name);
 }
 run().catch((error) => { console.error(error.message); process.exitCode = 1; })
   .finally(() => mongoose.disconnect());
