@@ -4,6 +4,7 @@
   <h1>Вход и регистрация</h1>
   <p>Войдите, чтобы открыть полные рецепты KEBAB.</p>
   <form class="auth-form" action="/logreg" method="post">
+    <input type="hidden" name="formToken" value="<%= formToken %>">
     <label for="username">Имя пользователя</label>
     <input class="form-control" id="username" name="username" autocomplete="username" minlength="3" maxlength="32" required>
     <label for="password">Пароль</label>

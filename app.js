@@ -17,7 +17,7 @@ app.engine('ejs', require('./lib/render-ejs'));
 
 app.use(logger('dev'));
 app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+app.use(require('body-parser').urlencoded({ extended: false, limit: '8kb' }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/vendor/bootstrap', express.static(path.dirname(require.resolve('bootstrap/package.json')) + '/dist'));
