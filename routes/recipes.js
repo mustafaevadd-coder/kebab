@@ -1,5 +1,6 @@
 const router = require('express').Router();
 const Recipe = require('../models/recipe');
+const checkAuth = require('../middlewares/check-auth');
 
 router.get('/', async (req, res, next) => {
   try {
@@ -8,7 +9,7 @@ router.get('/', async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
-router.get('/:slug', async (req, res, next) => {
+router.get('/:slug', checkAuth, async (req, res, next) => {
   try {
     const recipe = await Recipe.findOne({ slug: req.params.slug }).lean();
     if (!recipe) return next();
