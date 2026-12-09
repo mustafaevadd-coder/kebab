@@ -17,6 +17,10 @@
           <li><a class="nav-link" href="/recipes">Рецепты</a></li>
           <% if (typeof user !== "undefined" && user) { %>
           <li class="nav-link"><%= user.username %></li>
+          <li><form action="/logout" method="post">
+            <input type="hidden" name="formToken" value="<%= formToken %>">
+            <button class="nav-link" type="submit">Выйти</button>
+          </form></li>
           <% } else { %>
           <li><a class="nav-link" href="/logreg">Войти</a></li>
           <% } %>

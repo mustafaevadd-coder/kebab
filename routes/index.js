@@ -51,4 +51,13 @@ router.post('/logreg', async (req, res, next) => {
   }
 });
 
+router.post('/logout', (req, res, next) => {
+  if (!req.session.formToken || req.body.formToken !== req.session.formToken) return res.sendStatus(403);
+  req.session.destroy((error) => {
+    if (error) return next(error);
+    res.clearCookie('kebab.sid', { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production' });
+    res.redirect('/');
+  });
+});
+
 module.exports = router;
